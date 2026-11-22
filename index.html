@@ -212,14 +212,12 @@
     
     <div class="article-entry" itemprop="articleBody">
       
-        <h2 id="网络结构">网络结构</h2>
-<p><img src="S2-CORR.png" alt=""></p>
-<p>相对于CAT-Seg</p>
-<h4 id="CLIP-Image-Encoder-CLIP-Text-Encoder">CLIP Image Encoder + CLIP Text Encoder</h4>
-<h4 id="Initial-Correlation-Map">Initial Correlation Map</h4>
-<p>对应CAT-Seg的Cost Computation</p>
-<h4 id="Correlation-Embedding">Correlation Embedding</h4>
-<p>对应Cost Embedding</p>
+        <h2 id="背景">背景</h2>
+<p>自动驾驶场景下的开放词汇域泛化语义分割任务，在实际部署可能会遇到模型训练时没有见过的类别以及夜晚、雨雪天气、不同地理区域、隧道、施工路段等环境变化（域偏移问题）。</p>
+<p>DG-SS：Domain Generalization in Semantic Segmentation域泛化语义分割解决了域偏移问题，但是识别的类别集合是固定的；OV-SS：Open-Vocabulary Semantic Segmentation开放词汇语义分割可以识别训练时没见过的新类别，但是不能很好地适应雨雪、雾天、夜晚等域偏移问题。</p>
+<p>问题：<br>
+1.Domain Shift 会破坏预训练视觉语言模型中的 Text-Image Correlation（文本—图像相关性）<br>
+2.CAT-Seg 的 Cross-Attention 会传播噪声</p>
         
           <a class="article-more-a" href="/2026/11/20/OVDG-SS/#more">more >></a>
         
