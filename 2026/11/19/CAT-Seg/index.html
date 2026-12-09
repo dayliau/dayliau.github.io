@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://dayliau.github.io/2026/11/19/CAT-Seg/cat.png">
 <meta property="og:image" content="https://dayliau.github.io/2026/11/19/CAT-Seg/1.jpg">
 <meta property="article:published_time" content="2026-11-19T10:10:26.000Z">
-<meta property="article:modified_time" content="2026-12-08T14:46:47.272Z">
+<meta property="article:modified_time" content="2026-12-09T03:23:27.931Z">
 <meta property="article:author" content="Dayliaaa">
 <meta property="article:tag" content="语义分割">
 <meta name="twitter:card" content="summary">
@@ -351,7 +351,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>将 ViT 浅层高清特征 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mtext>high</mtext></msub></mrow><annotation encoding="application/x-tex">F_{\text{high}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">high</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>（32 维, 96×96）复制 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">N_{C}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 份后与代价体拼接（变为 64 维）。</li>
 <li>再经过两个 3×3 卷积块深度融合，输出精细化后的特征图 (B × N_C) × 32 × 96 × 96（此时已是原图的 1/4 分辨率）。</li>
 </ol>
-<p>通过一个 1 × 1 卷积层，把 32 维特征通道压缩为 1 维，得到 (B × N_C) × 1 × 96 × 96 的单通道类别响应图。把维度重新拆开，恢复成 B × N_C × 96 × 96，1. 最后使用标准的 4 倍双线性插值（Bilinear Upsampling），将 96 × 96 放大到与输入原图完全一致的 B × N_C × 384 × 384（在 96×96 已经对齐精细边缘的基础上再放大 4 倍，既不会丢失边缘锐度，又能大幅节省高分辨率卷积的显存开销）。</p>
+<p>通过一个 3 × 3 卷积层，把 32 维特征通道压缩为 1 维，得到 (B × N_C) × 1 × 96 × 96 的单通道类别响应图。把维度重新拆开，恢复成 B × N_C × 96 × 96，1. 最后使用标准的 4 倍双线性插值（Bilinear Upsampling），将 96 × 96 放大到与输入原图完全一致的 B × N_C × 384 × 384（在 96×96 已经对齐精细边缘的基础上再放大 4 倍，既不会丢失边缘锐度，又能大幅节省高分辨率卷积的显存开销）。</p>
 <p><img src="1.jpg" alt=""></p>
 <h2 id="训练流程">训练流程</h2>
 <p>上采样解码器后进行选择性微调（Differential Fine-Tuning）<br>
