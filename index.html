@@ -191,6 +191,80 @@
           <div id="js-content" class="content-ll">
             
   
+    <article id="post-论文笔记" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/12/20/%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0/">论文笔记</a>
+    </h1>
+  
+
+        
+        <a href="/2026/12/20/%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0/" class="archive-article-date">
+  	<time datetime="2026-12-20T04:45:52.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-20</time>
+</a>
+        
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">TSN</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+
+      
+        <p class="article-more-link">
+          <a class="article-more-a" href="/2026/12/20/%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0/">展开全文 >></a>
+        </p>
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        <div class="jump-container" id="js-jump-container" style="display:none;">
+            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
+                <i class="icon-font icon-back"></i>
+            </a>
+            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
+                <i class="icon-font icon-plane jump-plane"></i>
+            </div>
+        </div>
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
     <article id="post-TSN" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
@@ -227,73 +301,9 @@
 • 每经过一台交换机，交换机就会把刚才测出的“网线传播延迟”和“内部驻留时间”累加进报文的修正域（Correction Field）中。<br>
 • 下游节点收到后，用 主时钟发送时间 + 修正域总延迟 校准自己的本地时钟，并调整时钟频率（消除晶振漂移）。</li>
 </ol>
-<h2 id="时间调度">时间调度</h2>
-<h3 id="TAS">TAS</h3>
-<p>参考：<a target="_blank" rel="noopener" href="https://blog.csdn.net/usstmiracle/article/details/159647295">https://blog.csdn.net/usstmiracle/article/details/159647295</a><br>
-<img src="tas.png" alt=""></p>
-<h4 id="优先级过滤器">优先级过滤器</h4>
-<p>优先级过滤器主要通过检查数据包中的VLAN 标签来工作。IEEE 802.1Q 标准定义的 VLAN 标签中有一个 3 位的PCP（Priority Code Point）字段，可以表示 8 个不同的优先级（0-7），每一个优先级代码对应一个相应的队列。优先级过滤器会根据数据包的源 MAC  地址、目的 MAC 地址、VLAN ID、CoS（Class of Service）值等特征来判断其应该属于哪个优先级队列。在 TSN 交换机中：PCP 值会被映射到内部的优先级队列。</p>
-<h4 id="缓存队列">缓存队列</h4>
-<p>数据包需要被暂时存储 起来等待传输</p>
-<h4 id="传输选择算法">传输选择算法</h4>
-<p>当多个队列都准备发送数据时，需要一个 Transmission Selection Algorithm 决定发送顺序。TSN 标准定义了多种传输选择算法，其中最基础也是最常用的是严格优先级（Strict Priority, SP）算法。严格优先级算法的工作原理很简单：<br>
-系统会按照优先级从高到低的顺序检查各个队列<br>
-只有当所有高优先级队列都为空时，才会选择当前队列<br>
-一旦高优先级队列有数据包到达，会立即抢占传输通道</p>
-<p>除了严格优先级算法，TSN 还支持其他算法，如：<br>
-增强传输选择ETS（Enhanced Transmission Selection）：在多个队列之间 按比例分配带宽，确保每个队列都能获得一定的传输机会<br>
-信用整形器CBS（Credit Based Shaper）：通过信用机制实现公平的带宽分配，特别适合音视频流等对带宽有持续需求的应用<br>
-循环排队转发（CQF）：按照固定顺序循环检查各个队列，确保每个队列都有机会传输<br>
-异步流量整形器（ATS）：专门设计用于处理周期性和非周期性混合流量的场景<br>
-在实际的 TAS 实现中，通常会组合使用多种算法。例如，高优先级队列（如队列 7）采用严格优先级调度，确保极限延迟；而低优先级队列（如队列 3-5）则采用信用整形机制，保证带宽公平性。</p>
-<h4 id="传输门">传输门</h4>
-<p>有两个状态：Open Close 由门控列表控制</p>
-<h4 id="门控列表-GCL">门控列表 GCL</h4>
-<p>它定义了在什么时间，哪些队列的 Gate 是开启的。系统按这张时刻表（从T01到T50）周期（Cycle Time）循环执行，执行完T50后自动回到T01开始下一个周期。通常使用位掩码（Bitmask） 的形式表示各个队列 Gate 的开启或关闭状态。</p>
-<h3 id="CQF">CQF</h3>
-<p>通常配置至少两个队列（如 Queue A / Queue B）,这种双队列交替工作的模式，确保了数据在每个网络节点上的处理时间完全可预测。具体流程如下：<br>
-1.在时间窗口n开始时：<br>
-队列A开始发送在上个周期接收到的帧<br>
-队列B开始接收当前周期到达的帧<br>
-2.在时间窗口n结束时：<br>
-队列A完成发送并清空<br>
-队列B停止接收并准备在下个周期发送</p>
-<h4 id="入队规则">入队规则</h4>
-<p>当 GCL 处于偶数周期（Q6 开门发送、Q7 关门）时，入向流分类器（PSFP / 优先级映射）必须把当前周期收到的 CQF 帧全部塞进关着门的 Q7<br>
-当 GCL 切换到奇数周期（Q7 开门发送、Q6 关门）时，入向流分类器必须把新收到的 CQF 帧全部塞进关着门的 Q6</p>
-<h4 id="GCL配置">GCL配置</h4>
-<p>假设 CQF 的循环周期（Cycle Time）为 T，GCL 只需要配置两条核心表项并循环执行</p>
-<table>
-<thead>
-<tr>
-<th>时间片 (Time Slot)</th>
-<th>持续时间 (Time Interval)</th>
-<th>Q6 门状态</th>
-<th>Q7 门状态</th>
-<th>其他背景队列 (Q0-Q5)</th>
-<th>队列实际行为</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>偶数周期 (2k ⋅ T)</td>
-<td>T</td>
-<td>Open (1)</td>
-<td>Close (0)</td>
-<td>Close (0)</td>
-<td>Q6 发送上一周期缓存的帧；Q7 接收本周期新到达的帧并缓存</td>
-</tr>
-<tr>
-<td>奇数周期 ((2k+1) ⋅ T)</td>
-<td>T</td>
-<td>Close (0)</td>
-<td>Open (1)</td>
-<td>Close (0)</td>
-<td>Q7 发送上一周期缓存的帧；Q6 接收本周期新到达的帧并缓存</td>
-</tr>
-</tbody>
-</table>
-
+        
+          <a class="article-more-a" href="/2026/12/11/TSN/#more">more >></a>
+        
       
 
       
@@ -615,11 +625,11 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">实例分割</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">计算机视觉</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">计算机视觉</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">实例分割</a>
         		</li>
       		
 		</ul>
@@ -980,86 +990,6 @@
 
 
   
-    <article id="post-自下而上的实例分割" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2026/11/10/%E8%87%AA%E4%B8%8B%E8%80%8C%E4%B8%8A%E7%9A%84%E5%AE%9E%E4%BE%8B%E5%88%86%E5%89%B2/">自下而上的实例分割（像素聚合）</a>
-    </h1>
-  
-
-        
-        <a href="/2026/11/10/%E8%87%AA%E4%B8%8B%E8%80%8C%E4%B8%8A%E7%9A%84%E5%AE%9E%E4%BE%8B%E5%88%86%E5%89%B2/" class="archive-article-date">
-  	<time datetime="2026-11-10T02:38:17.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-10</time>
-</a>
-        
-        
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>先预测像素级别的信息，再根据像素之间的关系，将属于同一个目标的像素聚合起来。例如，网络为每个像素预测一个 Embedding：</p>
-<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>H</mi><mo>×</mo><mi>W</mi><mo>×</mo><mi>D</mi></mrow></msup></mrow><annotation encoding="application/x-tex">E\in\mathbb{R}^{H\times W\times D}
-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8913em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">W</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span></span></span></span></span></span></span></span></span></span></p>
-<p>同一个实例的像素 Embedding 尽可能接近，不同实例的 Embedding 尽可能远离,然后使用聚类算法得到不同实例。</p>
-        
-          <a class="article-more-a" href="/2026/11/10/%E8%87%AA%E4%B8%8B%E8%80%8C%E4%B8%8A%E7%9A%84%E5%AE%9E%E4%BE%8B%E5%88%86%E5%89%B2/#more">more >></a>
-        
-      
-
-      
-    </div>
-    <div class="article-info article-info-index">
-      
-      
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">实例分割</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-      
-
-      
-        <p class="article-more-link">
-          <a class="article-more-a" href="/2026/11/10/%E8%87%AA%E4%B8%8B%E8%80%8C%E4%B8%8A%E7%9A%84%E5%AE%9E%E4%BE%8B%E5%88%86%E5%89%B2/">展开全文 >></a>
-        </p>
-      
-
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
-            </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
-        </div>
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
   
     <nav id="page-nav">
       <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/2/">Next &raquo;</a>
@@ -1168,27 +1098,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">AutoDL</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">语义分割</a>
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">AutoDL</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">Claude</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">BERT</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">GPT</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">目标检测</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1208,15 +1126,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">实例分割</a>
+                <a href="javascript:void(0)" class="js-tag color5">BERT</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">MoE</a>
+                <a href="javascript:void(0)" class="js-tag color4">GPT</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">路由</a>
+                <a href="javascript:void(0)" class="js-tag color5">目标检测</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1228,7 +1146,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">计算机视觉</a>
+                <a href="javascript:void(0)" class="js-tag color4">MoE</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">路由</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1240,6 +1162,14 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">计算机视觉</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">实例分割</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">Softmax</a>
               </li>
              
@@ -1248,15 +1178,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">TSN</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">大模型</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">YOLO</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">TSN</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1272,7 +1202,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">PyTorch</a>
+                <a href="javascript:void(0)" class="js-tag color3">Dropout</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">正则化</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1288,15 +1222,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">Dropout</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">正则化</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">python</a>
+                <a href="javascript:void(0)" class="js-tag color3">PyTorch</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1308,15 +1234,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">python</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">深度学习</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">MLP</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">激活函数</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1328,6 +1250,14 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">MLP</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">激活函数</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">FineWeb</a>
               </li>
              
@@ -1336,23 +1266,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">预训练</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">MiniMind</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">张量</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">Pandas</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">数据处理</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">张量</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1384,14 +1306,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">矩阵求导</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">Jacobian</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">线性代数</a>
               </li>
              
@@ -1408,11 +1322,27 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">预训练</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">MiniMind</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">自动求导</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">阅读</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">矩阵求导</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">Jacobian</a>
               </li>
              
               <li class="article-tag-list-item">
